@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Issued | CertiVerify{% endblock %}
+{% block content %}
+<h1>Certificate Issued</h1>
+<p><strong>Title:</strong> {{ title }}</p>
+<p><strong>Recipient:</strong> {{ recipient }}</p>
+<p><a class="btn" href="{{ url_for('download', kind='pdf', filename=pdf_file) }}">Download PDF</a></p>
+<p><a class="btn" href="{{ url_for('download', kind='sig', filename=sig_file) }}">Download Signature (.sig)</a></p>
+<p><a href="{{ url_for('verify') }}">Go to Verifier</a></p>
+{% endblock %}

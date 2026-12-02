@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Certificate Issued | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card issued-card">
+  <div class="success-badge">🎉</div>
+  <h1 style="margin-bottom: 8px;">Certificate <span class="highlight">Issued!</span></h1>
+  <p class="subtitle">The certificate has been signed and is ready to download.</p>
+
+  <div class="issued-info">
+    <div class="info-row">
+      <span class="info-label">📜 Title</span>
+      <span class="info-value">{{ title }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">👤 Recipient</span>
+      <span class="info-value">{{ recipient }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">🔐 Signature</span>
+      <span class="info-value" style="color: #34d399;">RSA-PSS / SHA-256 ✓</span>
+    </div>
+  </div>
+
+  <div class="download-buttons">
+    <a class="btn btn-success" href="{{ url_for('download', kind='pdf', filename=pdf_file) }}">
+      ⬇ Download PDF
+    </a>
+    <a class="btn btn-secondary" href="{{ url_for('download', kind='sig', filename=sig_file) }}">
+      ⬇ Download Signature (.sig)
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+    <a class="btn btn-secondary" href="{{ url_for('verify') }}">🔍 Verify this certificate</a>
+    <a class="btn btn-secondary" href="{{ url_for('organizer') }}">✍ Issue another</a>
+  </div>
+</div>
+
+{% endblock %}
+

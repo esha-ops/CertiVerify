@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Verifier | CertiVerify{% endblock %}
+{% block content %}
+<h1>Verify a Certificate</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>Original PDF</label>
+  <input type="file" name="pdf" accept=".pdf" required>
+  <label>Signature file (.sig)</label>
+  <input type="file" name="signature" accept=".sig" required>
+  <button type="submit">Verify</button>
+</form>
+{% if result %}
+  <div class="result {{ 'ok' if result.ok else 'bad' }}">
+    <h2>{{ 'VALID' if result.ok else 'INVALID' }}</h2>
+    <p>{{ result.message }}</p>
+  </div>
+{% endif %}
+{% endblock %}

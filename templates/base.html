@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CertiVerify{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">CertiVerify</a>
+    {% if organizer_authenticated %}
+    <a href="{{ url_for('organizer') }}" {% if request.endpoint == 'organizer' %}class="active"{% endif %}>✍ Issue</a>
+    {% endif %}
+    <a href="{{ url_for('verify') }}" {% if request.endpoint == 'verify' %}class="active"{% endif %}>🔍 Verify</a>
+    {% if student_authenticated %}
+    <a href="{{ url_for('student_home') }}" {% if request.endpoint == 'student_home' %}class="active"{% endif %}>🎓 My Certificates</a>
+    {% endif %}
+    <a href="{{ url_for('math_page') }}" {% if request.endpoint == 'math_page' %}class="active"{% endif %}>📐 RSA Math</a>
+    {% if organizer_authenticated %}
+    <a href="{{ url_for('setup') }}" {% if request.endpoint == 'setup' %}class="active"{% endif %}>⚙ Setup</a>
+    {% endif %}
+    {% if organizer_authenticated or student_authenticated %}
+    <form method="post" action="{{ url_for('logout') }}" class="nav-auth-form">
+      <span class="nav-user" title="{{ organizer_email if organizer_authenticated else student_email }}">
+        {{ organizer_email if organizer_authenticated else student_email }}
+      </span>
+      <button type="submit" class="nav-auth-button">Sign out</button>
+    </form>
+    {% else %}
+    <a href="{{ url_for('login') }}" class="nav-login {% if request.endpoint == 'login' %}active{% endif %}">Sign in</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
+

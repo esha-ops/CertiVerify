@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Sign In | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card auth-card">
+  <div class="page-header">
+    <div class="icon">🎓</div>
+    <h1>Welcome to <span class="highlight">CertiVerify</span></h1>
+    <p class="subtitle">Choose your role, then sign in to continue.</p>
+  </div>
+
+  {% if error %}
+  <div class="flash error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" class="auth-form">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <fieldset class="role-selector">
+      <legend>I am a</legend>
+      <div class="role-options">
+        <label class="role-option">
+          <input type="radio" name="role" value="student" {% if role_selected == 'student' %}checked{% endif %}>
+          <span class="role-icon">🎒</span>
+          <span>
+            <strong>Student</strong>
+            <small>Access your certificate</small>
+          </span>
+        </label>
+        <label class="role-option">
+          <input type="radio" name="role" value="organizer" {% if role_selected == 'organizer' %}checked{% endif %}>
+          <span class="role-icon">✍️</span>
+          <span>
+            <strong>Organizer</strong>
+            <small>Issue certificates</small>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="form-group">
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" required
+             placeholder="you@example.edu">
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required
+             placeholder="Enter your password">
+    </div>
+    <button type="submit" class="btn-full">🔐 Sign In</button>
+    <p class="auth-register-link" id="studentRegisterLink"
+       {% if role_selected != 'student' %}hidden{% endif %}>
+      New student? <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </form>
+</div>
+
+<script>
+  const studentRegisterLink = document.getElementById('studentRegisterLink');
+  document.querySelectorAll('input[name="role"]').forEach((roleInput) => {
+    roleInput.addEventListener('change', () => {
+      const isStudent = roleInput.value === 'student' && roleInput.checked;
+      studentRegisterLink.hidden = !isStudent;
+    });
+  });
+</script>
+
+{% endblock %}

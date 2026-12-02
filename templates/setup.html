@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Setup | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="page-header">
+    <div class="icon">⚙️</div>
+    <h1>System <span class="highlight">Setup</span></h1>
+    <p class="subtitle">Initialize the RSA key pair and SQLite database before issuing certificates.</p>
+  </div>
+
+  <h2 class="section-title">System Status</h2>
+  <div class="status-grid">
+    <div class="status-item">
+      <div class="status-dot {{ 'ready' if keys_ready else 'not-ready' }}"></div>
+      <div>
+        <div class="status-label">🔑 RSA Key Pair</div>
+        <div class="status-value">{{ 'Private & public keys found' if keys_ready else 'Not generated yet' }}</div>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-dot {{ 'ready' if db_ready else 'not-ready' }}"></div>
+      <div>
+        <div class="status-label">🗄 Database</div>
+        <div class="status-value">{{ 'SQLite database ready' if db_ready else 'Not initialized yet' }}</div>
+      </div>
+    </div>
+  </div>
+
+  {% if message %}
+  <div class="flash {{ 'success' if 'failed' not in message.lower() else 'error' }}">
+    {{ message }}
+  </div>
+  {% endif %}
+
+  {% if keys_ready and db_ready %}
+  <div class="flash success" style="margin-top: 0;">
+    Everything is ready! You can <a href="{{ url_for('organizer') }}" style="color: inherit; text-decoration: underline;">issue certificates</a> now.
+  </div>
+  {% endif %}
+
+  <div class="divider"></div>
+
+  <form method="post">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <p style="font-size: 13px; color: var(--text-muted);">
+        ⚠️ Running setup again when keys exist is safe — existing keys are preserved.
+      </p>
+      <button type="submit">⚙ Run Setup</button>
+    </div>
+  </form>
+</div>
+
+{% endblock %}
+

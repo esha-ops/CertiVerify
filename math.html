@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Math Behind RSA | CertiVerify{% endblock %}
+{% block content %}
+<h1>Math Behind RSA</h1>
+<p>Simple worked example with small numbers.</p>
+<h2>Key generation</h2>
+<p>Choose p = 3, q = 11.</p>
+<p>n = p × q = 33</p>
+<p>phi(n) = (p-1)(q-1) = 20</p>
+<p>Choose e = 3 (gcd(e, phi) = 1).</p>
+<p>Compute d such that e*d mod phi = 1. Here d = 7 because 3*7 = 21 ≡ 1 (mod 20).</p>
+<h2>Signing</h2>
+<p>Message m = 4.</p>
+<p>Signature s = m^d mod n = 4^7 mod 33 = 16.</p>
+<h2>Verification</h2>
+<p>Verify: m' = s^e mod n = 16^3 mod 33 = 4.</p>
+<p>Since m' = m, the signature is valid.</p>
+{% endblock %}

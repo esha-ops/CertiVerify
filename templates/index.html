@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}CertiVerify — Trusted Certificate Platform{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="logo-mark">🎓</div>
+  <h1>Certi<span class="highlight">Verify</span></h1>
+  <p class="tagline">Issue cryptographically signed certificates and verify their authenticity — all running locally, zero cloud dependency.</p>
+  <div class="issuer-badge">{{ issuer }}</div>
+</div>
+
+<div class="features">
+  <a href="{{ url_for('organizer') }}" class="feature-card">
+    <div class="feat-icon">✍️</div>
+    <h3>Issue Certificate</h3>
+    <p>Generate a signed PDF certificate for any recipient instantly.</p>
+    <div class="arrow">→</div>
+  </a>
+  <a href="{{ url_for('verify') }}" class="feature-card">
+    <div class="feat-icon">🔐</div>
+    <h3>Verify Signature</h3>
+    <p>Upload a PDF and .sig file to cryptographically verify authenticity.</p>
+    <div class="arrow">→</div>
+  </a>
+  <a href="{{ url_for('math_page') }}" class="feature-card">
+    <div class="feat-icon">📐</div>
+    <h3>RSA Math</h3>
+    <p>Understand the mathematics powering RSA signatures with worked examples.</p>
+    <div class="arrow">→</div>
+  </a>
+</div>
+
+<div class="card">
+  <h2 style="margin-bottom: 8px;">How It Works</h2>
+  <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 20px;">CertiVerify uses RSA-PSS digital signatures to ensure certificates cannot be tampered with.</p>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; text-align: center;">
+    <div>
+      <div style="font-size: 28px; margin-bottom: 8px;">🔑</div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Key Generation</div>
+      <div style="font-size: 12px; color: var(--text-secondary);">2048-bit RSA key pair created once during setup</div>
+    </div>
+    <div>
+      <div style="font-size: 28px; margin-bottom: 8px;">📜</div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Sign & Issue</div>
+      <div style="font-size: 12px; color: var(--text-secondary);">PDF hashed with SHA-256, signed with private key</div>
+    </div>
+    <div>
+      <div style="font-size: 28px; margin-bottom: 8px;">✅</div>
+      <div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px;">Verify</div>
+      <div style="font-size: 12px; color: var(--text-secondary);">Signature verified against public key — tamper-proof</div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Organizer | CertiVerify{% endblock %}
+{% block content %}
+<h1>Issue a Certificate</h1>
+<form method="post">
+  <label>Title</label>
+  <input type="text" name="title" required>
+  <label>Recipient</label>
+  <input type="text" name="recipient" required>
+  <button type="submit">Issue Certificate</button>
+</form>
+{% endblock %}

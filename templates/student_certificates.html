@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Certificates | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="page-header">
+    <div class="icon">🎓</div>
+    <h1>My <span class="highlight">Certificates</span></h1>
+    <p class="subtitle">Certificates issued to {{ student_name }}.</p>
+  </div>
+
+  {% if certificates %}
+  <div class="certificate-list">
+    {% for certificate in certificates %}
+    <article class="certificate-item">
+      <div class="certificate-details">
+        <h2>{{ certificate.title }}</h2>
+        <p>Issued by {{ certificate.issuer }}</p>
+        <small>Issued {{ certificate.created_at }}</small>
+      </div>
+      <div class="download-buttons">
+        <a class="btn btn-success" href="{{ url_for('download', kind='pdf', filename=certificate.pdf_file) }}">
+          ⬇ Download PDF
+        </a>
+        <a class="btn btn-secondary" href="{{ url_for('download', kind='sig', filename=certificate.sig_file) }}">
+          ⬇ Signature
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-certificates">
+    <div class="empty-icon">📄</div>
+    <h2>No certificates found yet</h2>
+    <p>We couldn't find a certificate issued to <strong>{{ student_name }}</strong>. Check that your name matches the spelling used by your organizer.</p>
+  </div>
+  {% endif %}
+
+  <div class="divider"></div>
+  <p class="certificate-note">Downloads are filtered by the full name entered at student sign-in.</p>
+</div>
+
+{% endblock %}

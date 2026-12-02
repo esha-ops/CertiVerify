@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Home | CertiVerify{% endblock %}
+{% block content %}
+<h1>CertiVerify</h1>
+<p>A local-first certificate issuing and verification demo.</p>
+<ul>
+  <li><a href="{{ url_for('organizer') }}">Organizer: issue a certificate</a></li>
+  <li><a href="{{ url_for('verify') }}">Verifier: verify a PDF and signature</a></li>
+  <li><a href="{{ url_for('math_page') }}">Learn the math behind RSA</a></li>
+</ul>
+<p>Issuer: <strong>{{ issuer }}</strong></p>
+{% endblock %}

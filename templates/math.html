@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}RSA Math | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="page-header">
+    <div class="icon">📐</div>
+    <h1>The Math Behind <span class="highlight">RSA</span></h1>
+    <p class="subtitle">A concrete worked example using small numbers to show how digital signatures work.</p>
+  </div>
+
+  <div class="math-section">
+    <h2>1. Key Generation</h2>
+    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">
+      We pick two primes, multiply them, and derive the public and private key components.
+    </p>
+    <div class="math-step">p = 3,  q = 11</div>
+    <div class="math-step">n = p × q = <span style="color:#22d3ee">33</span></div>
+    <div class="math-step">φ(n) = (p−1)(q−1) = 2 × 10 = <span style="color:#22d3ee">20</span></div>
+    <div class="math-step">e = 3  &nbsp;(gcd(e, φ) = gcd(3, 20) = 1) ✓</div>
+    <div class="math-step">d = 7  &nbsp;because e·d ≡ 1 (mod φ): &nbsp;3 × 7 = 21 ≡ 1 (mod 20) ✓</div>
+    <p style="margin-top: 12px; font-size: 14px; color: var(--text-secondary);">
+      🔓 Public key: <span class="math-formula">(e=3, n=33)</span> &nbsp;
+      🔑 Private key: <span class="math-formula">(d=7, n=33)</span>
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="math-section">
+    <h2>2. Signing</h2>
+    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">
+      The signer uses the <strong>private key</strong> to sign the message.
+    </p>
+    <div class="math-step">Message m = 4</div>
+    <div class="math-step">Signature  s = m<sup>d</sup> mod n = 4<sup>7</sup> mod 33 = <span style="color:#22d3ee">16</span></div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted);">
+      In practice, m is a SHA-256 hash of the PDF document, and d is 2048 bits long.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="math-section">
+    <h2>3. Verification</h2>
+    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 12px;">
+      Anyone with the <strong>public key</strong> can verify — without knowing the private key.
+    </p>
+    <div class="math-step">m' = s<sup>e</sup> mod n = 16<sup>3</sup> mod 33 = <span style="color:#22d3ee">4</span></div>
+    <div class="math-step" style="color: #34d399;">m' = m = 4 &nbsp;→ Signature is VALID ✓</div>
+    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted);">
+      If the PDF is tampered with, its hash changes, so m' ≠ m and verification fails.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.2); border-radius: var(--radius-sm); padding: 20px;">
+    <h2 style="font-size: 15px; margin-bottom: 10px;">📦 What CertiVerify uses in production</h2>
+    <ul style="color: var(--text-secondary); font-size: 14px; display: flex; flex-direction: column; gap: 6px; padding-left: 18px;">
+      <li>RSA-PSS padding (more secure than textbook RSA)</li>
+      <li>2048-bit key size</li>
+      <li>SHA-256 as the hash function</li>
+      <li>Python <code style="background:rgba(99,102,241,0.15);padding:1px 5px;border-radius:4px;">cryptography</code> library (OpenSSL under the hood)</li>
+    </ul>
+  </div>
+</div>
+
+{% endblock %}
+

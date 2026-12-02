@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Setup | CertiVerify{% endblock %}
+{% block content %}
+<h1>Setup</h1>
+<p>Keys ready: {{ keys_ready }}</p>
+<p>Database ready: {{ db_ready }}</p>
+{% if message %}<div class="flash {{ 'success' if 'failed' not in message else 'error' }}">{{ message }}</div>{% endif %}
+<form method="post">
+  <button type="submit">Run setup (create keys and database)</button>
+</form>
+{% endblock %}

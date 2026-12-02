@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Verify Certificate | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="page-header">
+    <div class="icon">🔍</div>
+    <h1>Verify a <span class="highlight">Certificate</span></h1>
+    <p class="subtitle">Upload the original PDF and its matching <code style="background:rgba(99,102,241,0.15);padding:2px 6px;border-radius:4px;font-size:13px;">.sig</code> file to verify authenticity.</p>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" id="verifyForm">
+    <div class="form-group">
+      <label>📄 Original PDF Certificate</label>
+      <div class="upload-zone" id="pdfZone" onclick="document.getElementById('pdfInput').click()">
+        <div class="upload-icon">📄</div>
+        <p><strong>Click to choose</strong> or drag & drop your PDF</p>
+        <p id="pdfName" style="margin-top:6px; color: var(--brand-primary-light); font-weight:600; display:none;"></p>
+      </div>
+      <input type="file" id="pdfInput" name="pdf" accept=".pdf" required style="display:none">
+    </div>
+
+    <div class="form-group">
+      <label>🔑 Signature File (.sig)</label>
+      <div class="upload-zone" id="sigZone" onclick="document.getElementById('sigInput').click()">
+        <div class="upload-icon">🔐</div>
+        <p><strong>Click to choose</strong> or drag & drop the .sig file</p>
+        <p id="sigName" style="margin-top:6px; color: var(--brand-primary-light); font-weight:600; display:none;"></p>
+      </div>
+      <input type="file" id="sigInput" name="signature" accept=".sig" required style="display:none">
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <p style="font-size: 13px; color: var(--text-muted);">
+        🛡 Verification uses RSA-PSS with the issuer's public key.
+      </p>
+      <button type="submit" id="verifyBtn">
+        🔍 Verify Certificate
+      </button>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="result {{ 'ok' if result.ok else 'bad' }}">
+    <div class="result-icon">{{ '✅' if result.ok else '❌' }}</div>
+    <div class="result-body">
+      <h2>{{ 'VALID' if result.ok else 'INVALID' }}</h2>
+      <p>{{ result.message }}</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  function setupUploadZone(zone, input, nameEl) {
+    input.addEventListener('change', function() {
+      if (this.files[0]) {
+        nameEl.textContent = '✓ ' + this.files[0].name;
+        nameEl.style.display = 'block';
+        zone.style.borderColor = 'var(--brand-primary)';
+        zone.style.background = 'rgba(99,102,241,0.08)';
+      }
+    });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      if (e.dataTransfer.files[0]) {
+        const dt = new DataTransfer();
+        dt.items.add(e.dataTransfer.files[0]);
+        input.files = dt.files;
+        input.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  setupUploadZone(
+    document.getElementById('pdfZone'),
+    document.getElementById('pdfInput'),
+    document.getElementById('pdfName')
+  );
+  setupUploadZone(
+    document.getElementById('sigZone'),
+    document.getElementById('sigInput'),
+    document.getElementById('sigName')
+  );
+</script>
+
+{% endblock %}
+

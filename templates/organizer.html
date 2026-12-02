@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Issue Certificate | CertiVerify{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="page-header">
+    <div class="icon">✍️</div>
+    <h1>Issue a <span class="highlight">Certificate</span></h1>
+    <p class="subtitle">Fill in the details below to generate a cryptographically signed PDF certificate.</p>
+  </div>
+
+  <form method="post" id="issueForm">
+    <div class="form-group">
+      <label for="title">Certificate Title</label>
+      <input type="text" id="title" name="title" required
+             placeholder="e.g. Best Paper Award, Python Bootcamp Completion…"
+             autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="recipient">Recipient Name</label>
+      <input type="text" id="recipient" name="recipient" required
+             placeholder="e.g. Alice Johnson"
+             autocomplete="off">
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <p style="font-size: 13px; color: var(--text-muted);">
+        🔐 Certificate will be signed with the issuer's private key (RSA-PSS / SHA-256).
+      </p>
+      <button type="submit" id="submitBtn">
+        <span id="btnText">🎓 Issue Certificate</span>
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.getElementById('issueForm').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    const txt = document.getElementById('btnText');
+    btn.disabled = true;
+    txt.textContent = '⏳ Generating…';
+  });
+</script>
+
+{% endblock %}
+
